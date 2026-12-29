@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-mini", "id": "bb1", "top": 75.4, "left": 132, "attrs": {} },
+    { "type": "board-esp32-s2-devkitm-1", "id": "esp", "top": -4.31, "left": 4.57, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -46.5,
+      "left": -186.5,
+      "attrs": { "distance": "185" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic2",
+      "top": -46.5,
+      "left": 120.7,
+      "attrs": { "distance": "47" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic3",
+      "top": -46.5,
+      "left": 312.7,
+      "attrs": { "distance": "47" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic4",
+      "top": -56.1,
+      "left": -378.5,
+      "attrs": { "distance": "210" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic5",
+      "top": -46.5,
+      "left": 485.5,
+      "attrs": { "distance": "47" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:TRIG", "esp:2", "green", [ "v38.4", "h86", "v-38.4", "h0" ] ],
+    [ "ultrasonic1:ECHO", "esp:4", "green", [ "v0" ] ],
+    [ "esp:5V", "bb1:1b.j", "red", [ "h0" ] ],
+    [ "ultrasonic1:VCC", "bb1:1b.i", "red", [ "v0" ] ],
+    [ "esp:GND.1", "bb1:3b.j", "black", [ "h0" ] ],
+    [ "ultrasonic1:GND", "bb1:3b.i", "black", [ "v134.4", "h238.8" ] ],
+    [ "ultrasonic2:VCC", "bb1:1b.i", "red", [ "v0" ] ],
+    [ "ultrasonic2:GND", "bb1:3b.i", "black", [ "v0" ] ],
+    [ "ultrasonic5:VCC", "bb1:1b.h", "red", [ "v0" ] ],
+    [ "ultrasonic4:VCC", "bb1:1b.g", "red", [ "v0" ] ],
+    [ "ultrasonic3:VCC", "bb1:1b.f", "red", [ "v0" ] ],
+    [ "ultrasonic4:GND", "bb1:3b.h", "black", [ "v0" ] ],
+    [ "ultrasonic3:GND", "bb1:3b.g", "black", [ "v0" ] ],
+    [ "ultrasonic5:GND", "bb1:3b.f", "black", [ "v0" ] ],
+    [ "ultrasonic4:TRIG", "esp:5", "green", [ "v0" ] ],
+    [ "ultrasonic4:ECHO", "esp:16", "green", [ "v0" ] ],
+    [ "ultrasonic2:TRIG", "esp:18", "green", [ "v0" ] ],
+    [ "ultrasonic2:ECHO", "esp:17", "green", [ "v0" ] ],
+    [ "ultrasonic3:TRIG", "esp:19", "green", [ "v0" ] ],
+    [ "ultrasonic3:ECHO", "esp:34", "green", [ "v0" ] ],
+    [ "ultrasonic5:TRIG", "esp:21", "green", [ "v0" ] ],
+    [ "ultrasonic5:ECHO", "esp:39", "green", [ "v201.6", "h-567.2" ] ]
+  ],
+  "dependencies": {}
+}
